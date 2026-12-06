@@ -8,7 +8,6 @@ KEY_IDS = {
     "g1a_hua": "cns_p004",  # 给植物画张「像」
     "g1a_bianhua": "cns_p005",  # 植物的变化
     "g1a_xiaoyuan": "cns_p006",  # 校园里的植物
-    "g1a_genjing": "cns_p007",  # 植物的根、茎、叶
     "g1a_shenti": "cns_p008",  # 我们的身体
     "g1a_shengzhang": "cns_p009",  # 发现生长
     "g1a_youxi": "cns_p010",  # 游戏中的观察
@@ -24,13 +23,11 @@ KEY_IDS = {
     "g1b_shui": "cns_p020",  # 观察一杯水
     "g1b_liudong": "cns_p021",  # 哪个流动得快
     "g1b_qunali": "cns_p022",  # 它们去哪里了
-    "g1b_cailiao": "cns_p023",  # 物体是用什么做的
     "g1b_zhouwei": "cns_p024",  # 我们周围的动物
     "g1b_yizhong": "cns_p025",  # 观察一种动物
     "g1b_jian": "cns_p026",  # 给蜗牛建个「家」
     "g1b_shuizhong": "cns_p027",  # 水中的动物
     "g1b_chi": "cns_p028",  # 它们吃什么
-    "g1b_dongwutezheng": "cns_p029",  # 动物的身体特征
     "g1b_lianhuan": "cns_p030",  # 动物联欢会
     "g2a_dongwujia": "cns_p031",  # 动物的「家」
     "g2a_women": "cns_p032",  # 我们的家
@@ -38,7 +35,6 @@ KEY_IDS = {
     "g2a_sheji": "cns_p034",  # 设计小房子
     "g2a_jianzao": "cns_p035",  # 建造小房子
     "g2a_zhanshi": "cns_p036",  # 「小房子」展示会
-    "g2a_jiegou": "cns_p037",  # 牢固的结构
     "g2a_jiayuan": "cns_p038",  # 地球家园有什么
     "g2a_xiaoyuan": "cns_p039",  # 我们的校园
     "g2a_kongqi": "cns_p040",  # 我们周围的空气
@@ -54,20 +50,17 @@ KEY_IDS = {
     "g2b_fuyuan": "cns_p050",  # 复原恐龙
     "g2b_moxing": "cns_p051",  # 制作恐龙模型
     "g2b_gongyuan": "cns_p052",  # 我们的恐龙公园
-    "g2b_huashi": "cns_p053",  # 化石是怎样形成的
     "g2b_xiyin": "cns_p054",  # 磁铁能吸引什么
     "g2b_liliang": "cns_p055",  # 比较磁力的大小
     "g2b_geshi": "cns_p056",  # 隔物吸铁
     "g2b_diaoyu": "cns_p057",  # 设计和玩钓鱼玩具
-    "g2b_jiechu": "cns_p058",  # 磁铁的两极
     "g2b_xiaoche": "cns_p059",  # 让小车动起来
-    "g2b_yongchu": "cns_p060",  # 磁铁在生活中的应用
     "g3a_guanxin": "cns_p061",  # 我们关心天气
     "g3a_qiwenji": "cns_p062",  # 认识气温计
     "g3a_celiang": "cns_p063",  # 测量气温
     "g3a_jiangshui": "cns_p064",  # 测量降水量
     "g3a_feng": "cns_p065",  # 观测风
-    "g3a_yubao": "cns_p066",  # 天气预报与天气的影响
+    "g3a_yubao": "cns_p066",  # 天气预报
     "g3a_zhengfa": "cns_p067",  # 水到哪里去了
     "g3a_ningjie": "cns_p068",  # 水珠从哪里来
     "g3a_yun": "cns_p069",  # 观察云
@@ -80,23 +73,23 @@ KEY_IDS = {
     "g3a_weizhi": "cns_p076",  # 运动和位置
     "g3a_yundong": "cns_p077",  # 各种各样的运动
     "g3a_zhixian": "cns_p078",  # 直线运动和曲线运动
-    "g3a_kuaiman": "cns_p079",  # 比较运动的快慢
+    "g3a_kuaiman": "cns_p079",  # 相同距离比快慢
     "g3a_nengliang": "cns_p080",  # 运动和能量
-    "g3a_guoshan": "cns_p081",  # 设计和测试「过山车」
+    "g3a_guoshan": "cns_p081",  # 设计和制作“过山车”
     "g3b_taiyang": "cns_p082",  # 根据太阳辨别方向
     "g3b_ziranwu": "cns_p083",  # 利用自然物辨别方向
     "g3b_cizhen": "cns_p084",  # 利用磁铁辨别方向
     "g3b_ciji": "cns_p085",  # 磁极与方向
-    "g3b_zhinanzhen": "cns_p086",  # 制作和使用指南针
+    "g3b_zhinanzhen": "cns_p086",  # 制作指南针
     "g3b_zhonglei": "cns_p087",  # 不同种类的动物
     "g3b_fanzhi": "cns_p088",  # 动物的繁殖
-    "g3b_can": "cns_p089",  # 蚕的一生
-    "g3b_youcan": "cns_p090",  # 幼蚕的生长
-    "g3b_cane": "cns_p091",  # 蚕蛾与昆虫的一生
+    "g3b_can": "cns_p089",  # 迎接蚕宝宝的到来
+    "g3b_youcan": "cns_p090",  # 幼蚕在生长
+    "g3b_cane": "cns_p091",  # 昆虫的一生
     "g3b_zhouqi": "cns_p092",  # 动物的生命周期
     "g3b_jiayuan": "cns_p093",  # 地球是我们的家园
     "g3b_shuixingqiu": "cns_p094",  # 水的星球
-    "g3b_yueqiu": "cns_p095",  # 地球的卫星——月球
+    "g3b_yueqiu": "cns_p095",  # 地球的卫星
     "g3b_fare": "cns_p096",  # 发光发热的太阳
     "g3b_yingzi": "cns_p097",  # 一天中影子的变化
     "g3b_xiongdi": "cns_p098",  # 地球的「兄弟姐妹」
@@ -262,4 +255,13 @@ KEY_IDS = {
     "g6b_bansuixianxiang": "cns_p258",  # 变化中伴随的现象
     "g6b_shengminghuaxue": "cns_p259",  # 生命体中的化学变化
     "g6b_meilihuaxue": "cns_p260",  # 美丽的化学变化
+    "g3a_yingxiang": "cns_p261",  # 天气的影响
+    "g3a_tongshijian": "cns_p262",  # 相同时间比快慢
+    "g3a_ceshiguoshan": "cns_p263",  # 测试“过山车”
+    "g3b_xiaocizhen": "cns_p264",  # 制作小磁针
+    "g3b_shejizhinan": "cns_p265",  # 设计指南针
+    "g3b_xunbao": "cns_p266",  # 用指南针“寻宝”
+    "g3b_xinmoyang": "cns_p267",  # 蚕变了新模样
+    "g3b_caner": "cns_p268",  # 茧中钻出了蚕蛾
+    "g3b_huanxingshan": "cns_p269",  # 我们来造“环形山”
 }

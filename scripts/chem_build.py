@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """把初中化学草稿编译进 data/topics.json、dependencies.json、questions.json、课标文件。
 
-可以重复运行：先去掉已有的 cnk_ 知识点和 cks- 课标条目，再按脚本重新写入。
+可以重复运行：先去掉已有的 cnk_j 知识点和 cks-2022 课标条目，再按脚本重新写入初中。
+不要碰 cnk_h、cks-hs-2017、chemistry_senior。高中化学由 scripts/chem_hs_build.py 单独编译。
 不改数学、英语、物理、语文、科学、道德与法治、历史、地理、生物的知识点、先修、题目和课标。
 先修边只对化学边做传递约简。登记过的示意图在编译题目时写入 figure。
 
@@ -17,6 +18,7 @@ from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from std_check import apply_check  # noqa: E402
 
 import chem_g9  # noqa: E402,F401
 import chem_edges  # noqa: E402,F401
@@ -50,7 +52,8 @@ def dump(name, data):
 
 
 def is_chem_topic_id(tid):
-    return str(tid).startswith("cnk_")
+    """初中构建可以替换的化学点。只认 cnk_j，cnk_h 留给高中构建。"""
+    return str(tid).startswith("cnk_j")
 
 
 def reaches(adj, src, dst, hard_only):
@@ -111,6 +114,7 @@ def build_standards():
             "verbatim": False,
             "text_status": TEXT_STATUS,
         })
+    apply_check(items)
     return id_of, items
 
 
@@ -184,9 +188,10 @@ def main():
         return 1
 
     base_topics = [t for t in topics if not is_chem_topic_id(t.get("id"))]
-    base_deps = [e for e in deps if not is_chem_topic_id(e.get("topicId")) and not is_chem_topic_id(e.get("prerequisiteId"))]
+    # 只拆掉「后续点是初中」的边。高中点硬连 cnk_j 时 topicId 是 cnk_h，必须留着。
+    base_deps = [e for e in deps if not is_chem_topic_id(e.get("topicId"))]
     base_questions = [q for q in questions if not is_chem_topic_id(q.get("topicId"))]
-    base_items = [it for it in standards.get("items", []) if not str(it.get("id", "")).startswith("cks-")]
+    base_items = [it for it in standards.get("items", []) if not str(it.get("id", "")).startswith("cks-2022")]
 
     id_of_std, new_items = build_standards()
     used_std = {t["std"] for t in TOPICS}
@@ -341,11 +346,11 @@ def main():
         "stage": "第四学段（7–9年级；六三制化学在九年级开设）",
         "note": (
             "条目是对化学课标五个学习主题内容要求的公开转述，不是逐页核对的原文。"
-            "verbatim 为 false，page_or_ref 为「待核」。编号 cks-2022 是本图谱编的，不是教育部原编号。"
+            "verbatim 为 false。2026-11-22 已逐条对照人教社电子书《义务教育化学课程标准（2022年版）》，page_or_ref 为课标印刷页码，5 条按课标原文改写，13 条库存多出课标未点名的内容、留待裁决，仍待核 2 条（SP.02、SR.03，课标内容要求无对应条款）。编号 cks-2022 是本图谱编的，不是教育部原编号。"
             "五个学习主题的名称据中国教育新闻网 2022-08-03 报道"
             "（http://www.jyb.cn/rmtzcg/xwy/spxw/202208/t20220803_2110932643.html）。"
             "二级主题框架参考公开对照（https://m.fx361.com/news/2022/0530/21987573.html）。"
-            "学生必做实验的具体名单未逐条对照教育部原文，按人教版 2024 目录中的实验活动转述。"
+            "学生必做实验清单已于 2026-11-22 对照课标内容要求 1.5 及附录 4。"
             "没有把未经核对的「2022年版2025年修订」摘录写成化学课标原文。"
             "教材按六三制人教版九年级上、下册公开目录，非官方、待核。不采用五四制全一册。"
             "整理与提升、复习与提高和跨学科实践活动暂不单建点。"
@@ -383,9 +388,9 @@ def main():
     again_q = load("questions.json")
     again_s = load("cn-curriculum-standards.json")
     again_topics = [t for t in again_t if not is_chem_topic_id(t.get("id"))]
-    again_deps = [e for e in again_d if not is_chem_topic_id(e.get("topicId")) and not is_chem_topic_id(e.get("prerequisiteId"))]
+    again_deps = [e for e in again_d if not is_chem_topic_id(e.get("topicId"))]
     again_qs = [q for q in again_q if not is_chem_topic_id(q.get("topicId"))]
-    again_items = [it for it in again_s.get("items", []) if not str(it.get("id", "")).startswith("cks-")]
+    again_items = [it for it in again_s.get("items", []) if not str(it.get("id", "")).startswith("cks-2022")]
     if again_topics != base_topics or again_deps != base_deps or again_qs != base_questions or again_items != base_items:
         print("其他学科数据在写回后发生了变化", file=sys.stderr)
         return 1
